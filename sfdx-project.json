@@ -2,10 +2,6 @@
   "packageDirectories": [
     {
       "path": "logging",
-      "default": false
-    },
-    {
-      "path": "force-app",
       "default": true
     }
   ],
