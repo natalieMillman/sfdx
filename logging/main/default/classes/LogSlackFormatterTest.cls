@@ -4,7 +4,7 @@ private class LogSlackFormatterTest {
   static void alertNamesSourceExceptionCountAndLink() {
     Log__c log = saved(
       'Apex',
-      'AddOnTriggerHandler',
+      'OrderTriggerHandler',
       'System.DmlException',
       false
     );
@@ -12,7 +12,7 @@ private class LogSlackFormatterTest {
     String text = LogSlackFormatter.alert(log, 3);
 
     Assert.isTrue(
-      text.contains('*Unhandled Apex exception* in `AddOnTriggerHandler`'),
+      text.contains('*Unhandled Apex exception* in `OrderTriggerHandler`'),
       text
     );
     Assert.isTrue(
@@ -112,7 +112,7 @@ private class LogSlackFormatterTest {
     List<LogSlackFormatter.Row> rows = new List<LogSlackFormatter.Row>{
       row(
         'Apex',
-        'AddOnTriggerHandler',
+        'OrderTriggerHandler',
         'System.DmlException',
         false,
         12,
@@ -143,7 +143,7 @@ private class LogSlackFormatterTest {
       lines[3]
     );
     Assert.areEqual(
-      '   12  Apex: AddOnTriggerHandler         DmlException            yes  13 Nov 14:02',
+      '   12  Apex: OrderTriggerHandler         DmlException            yes  13 Nov 14:02',
       lines[4]
     );
     Assert.areEqual(

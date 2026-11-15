@@ -11,7 +11,7 @@ private class LogDailySummaryJobTest {
     LogTestSupport.insertLog(
       'ERROR',
       'Apex',
-      'AddOnTriggerHandler',
+      'OrderTriggerHandler',
       'System.DmlException',
       false,
       now.addHours(-1)
@@ -19,7 +19,7 @@ private class LogDailySummaryJobTest {
     LogTestSupport.insertLog(
       'ERROR',
       'Apex',
-      'AddOnTriggerHandler',
+      'OrderTriggerHandler',
       'System.DmlException',
       false,
       now.addHours(-2)
@@ -69,7 +69,7 @@ private class LogDailySummaryJobTest {
     );
     List<String> lines = text.split('\n');
     Assert.isTrue(
-      lines[4].startsWith('    2  Apex: AddOnTriggerHandler'),
+      lines[4].startsWith('    2  Apex: OrderTriggerHandler'),
       lines[4]
     );
     Assert.isTrue(lines[4].contains('DmlException'), lines[4]);
